@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OTP SMS Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    body{
+      background:#0b1020;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --primary:#6c63ff;
+      --secondary:#8b5cf6;
+      --dark:#121a2f;
+      --card:#151f38;
+      --border:rgba(255,255,255,.08);
+      --text:#d7def5;
+      --success:#00d084;
+      --danger:#ff4d6d;
+      --warning:#ffb703;
+    }
+
+    .sidebar{
+      width:270px;
+      height:100vh;
+      position:fixed;
+      left:0;
+      top:0;
+      background:rgba(17,24,39,.95);
+      backdrop-filter:blur(15px);
+      border-right:1px solid var(--border);
+      padding:25px 18px;
+      z-index:999;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:40px;
+    }
+
+    .logo-icon{
+      width:48px;
+      height:48px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .logo h4{
+      font-size:20px;
+      font-weight:700;
+      margin:0;
+    }
+
+    .nav-link{
+      color:#b6c2e0;
+      border-radius:14px;
+      padding:14px 18px;
+      margin-bottom:10px;
+      transition:.3s;
+      font-weight:500;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;
+      transform:translateX(5px);
+    }
+
+    .nav-link i{
+      margin-right:10px;
+      width:20px;
+    }
+
+    .main{
+      margin-left:270px;
+      padding:30px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .search-box{
+      background:var(--dark);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px 18px;
+      width:350px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .search-box input{
+      background:none;
+      border:none;
+      outline:none;
+      color:#fff;
+      width:100%;
+    }
+
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .profile img{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .stat-card{
+      background:linear-gradient(145deg,#182442,#10192f);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:25px;
+      position:relative;
+      overflow:hidden;
+      transition:.3s;
+      height:100%;
+    }
+
+    .stat-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 15px 40px rgba(0,0,0,.3);
+    }
+
+    .stat-card::before{
+      content:'';
+      position:absolute;
+      width:160px;
+      height:160px;
+      background:rgba(255,255,255,.04);
+      border-radius:50%;
+      top:-80px;
+      right:-80px;
+    }
+
+    .stat-icon{
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+      margin-bottom:20px;
+    }
+
+    .bg-primary-soft{
+      background:rgba(108,99,255,.15);
+      color:#8f88ff;
+    }
+
+    .bg-success-soft{
+      background:rgba(0,208,132,.15);
+      color:#00d084;
+    }
+
+    .bg-warning-soft{
+      background:rgba(255,183,3,.15);
+      color:#ffb703;
+    }
+
+    .bg-danger-soft{
+      background:rgba(255,77,109,.15);
+      color:#ff4d6d;
+    }
+
+    .stat-card h2{
+      font-size:34px;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .stat-card p{
+      color:#9aa7c7;
+      margin:0;
+    }
+
+    .section-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:25px;
+      margin-top:25px;
+    }
+
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
+    }
+
+    .section-title h4{
+      margin:0;
+      font-weight:700;
+    }
+
+    .number-card{
+      background:#10192f;
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:22px;
+      transition:.3s;
+      margin-bottom:18px;
+    }
+
+    .number-card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(108,99,255,.5);
+    }
+
+    .number-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:15px;
+    }
+
+    .badge-live{
+      background:rgba(0,208,132,.15);
+      color:#00d084;
+      padding:8px 14px;
+      border-radius:50px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .phone-number{
+      font-size:28px;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .otp-box{
+      background:#0b1222;
+      border:1px dashed rgba(255,255,255,.1);
+      border-radius:16px;
+      padding:18px;
+      margin-top:18px;
+    }
+
+    .otp-code{
+      font-size:38px;
+      letter-spacing:6px;
+      font-weight:800;
+      color:#00d084;
+    }
+
+    .btn-modern{
+      border:none;
+      padding:14px 24px;
+      border-radius:14px;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .btn-primary-modern{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;
+    }
+
+    .btn-primary-modern:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(108,99,255,.35);
+    }
+
+    .activity-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .activity-item:last-child{
+      border-bottom:none;
+    }
+
+    .service{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .service-icon{
+      width:45px;
+      height:45px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#1d2a4b;
+    }
+
+    @media(max-width:991px){
+
+      .sidebar{
+        left:-100%;
+      }
+
+      .main{
+        margin-left:0;
+        padding:20px;
+      }
+
+      .search-box{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fa-solid fa-shield"></i>
+      </div>
+      <div>
+        <h4>OTP HUB</h4>
+        <small class="text-secondary">SMS Dashboard</small>
+      </div>
+    </div>
+
+    <nav class="nav flex-column">
+
+      <a href="#" class="nav-link active">
+        <i class="fa-solid fa-chart-line"></i>
+        Dashboard
+      </a>
+
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-phone"></i>
+        Numbers
+      </a>
+
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-message"></i>
+        SMS Inbox
+      </a>
+
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-wallet"></i>
+        Wallet
+      </a>
+
+      <a href="#" class="nav-link">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+      </a>
+
+    </nav>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+      <div>
+        <h2 class="fw-bold">Welcome Back 👋</h2>
+        <p class="text-secondary mb-0">
+          Monitor OTP activities and virtual numbers
+        </p>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass text-secondary"></i>
+          <input type="text" placeholder="Search numbers...">
+        </div>
+
+        <div class="profile">
+          <img src="https://i.pravatar.cc/150?img=12">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="row g-4">
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+
+          <div class="stat-icon bg-primary-soft">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+
+          <h2>142</h2>
+          <p>Active Numbers</p>
+
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+
+          <div class="stat-icon bg-success-soft">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+
+          <h2>3,491</h2>
+          <p>SMS Received</p>
+
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+
+          <div class="stat-icon bg-warning-soft">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+
+          <h2>18</h2>
+          <p>Pending OTPs</p>
+
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+
+          <div class="stat-icon bg-danger-soft">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+
+          <h2>$84.20</h2>
+          <p>Wallet Balance</p>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ACTIVE NUMBERS -->
+
+    <div class="section-card">
+
+      <div class="section-title">
+
+        <h4>Active Verification Numbers</h4>
+
+        <button class="btn btn-modern btn-primary-modern">
+          <i class="fa-solid fa-plus"></i>
+          Buy Number
+        </button>
+
+      </div>
+
+      <!-- CARD -->
+
+      <div class="number-card">
+
+        <div class="number-header">
+
+          <div>
+            <h5 class="mb-1">United States Number</h5>
+            <small class="text-secondary">
+              Twilio API Connected
+            </small>
+          </div>
+
+          <span class="badge-live">
+            ACTIVE
+          </span>
+
+        </div>
+
+        <div class="phone-number">
+          +1 (202) 555-0182
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+          <button class="btn btn-modern btn-primary-modern">
+            Copy Number
+          </button>
+
+          <button class="btn btn-outline-light btn-modern">
+            Refresh OTP
+          </button>
+
+        </div>
+
+        <!-- OTP BOX -->
+
+        <div class="otp-box">
+
+          <small class="text-secondary">
+            Latest Verification Code
+          </small>
+
+          <div class="otp-code">
+            482193
+          </div>
+
+          <small class="text-secondary">
+            Received 14 seconds ago
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+
+    <div class="section-card">
+
+      <div class="section-title">
+        <h4>Recent Activities</h4>
+      </div>
+
+      <div class="activity-item">
+
+        <div class="service">
+
+          <div class="service-icon">
+            <i class="fa-brands fa-google"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1">Google Verification</h6>
+            <small class="text-secondary">
+              OTP received successfully
+            </small>
+          </div>
+
+        </div>
+
+        <span class="text-secondary">
+          2 mins ago
+        </span>
+
+      </div>
+
+      <div class="activity-item">
+
+        <div class="service">
+
+          <div class="service-icon">
+            <i class="fa-brands fa-telegram"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1">Telegram Login</h6>
+            <small class="text-secondary">
+              Waiting for code...
+            </small>
+          </div>
+
+        </div>
+
+        <span class="text-warning">
+          Pending
+        </span>
+
+      </div>
+
+      <div class="activity-item">
+
+        <div class="service">
+
+          <div class="service-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+
+          <div>
+            <h6 class="mb-1">WhatsApp Verification</h6>
+            <small class="text-secondary">
+              Verification completed
+            </small>
+          </div>
+
+        </div>
+
+        <span class="text-success">
+          Success
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

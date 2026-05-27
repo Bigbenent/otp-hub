@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP HUB Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    :root{
+      --primary:#6c63ff;
+      --secondary:#8b5cf6;
+      --dark:#0f172a;
+      --card:#111c35;
+      --border:rgba(255,255,255,.08);
+      --text:#dbe4ff;
+      --muted:#8ea0d0;
+      --success:#00d084;
+      --danger:#ff4d6d;
+      --warning:#ffb703;
+    }
+
+    body{
+      background:#081120;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      width:270px;
+      height:100vh;
+      position:fixed;
+      left:0;
+      top:0;
+      background:rgba(9,16,32,.98);
+      border-right:1px solid var(--border);
+      padding:24px 18px;
+      z-index:999;
+      overflow-y:auto;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:40px;
+    }
+
+    .logo-box{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+    }
+
+    .logo h4{
+      font-size:20px;
+      font-weight:700;
+      margin:0;
+    }
+
+    .logo small{
+      color:#96a8d8;
+    }
+
+    .nav-link{
+      color:#b5c3ea;
+      padding:14px 18px;
+      border-radius:16px;
+      margin-bottom:10px;
+      transition:.3s;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      transform:translateX(5px);
+    }
+
+    .main{
+      margin-left:270px;
+      padding:30px;
+    }
+
+    .page{
+      display:none;
+      animation:fade .3s ease;
+    }
+
+    .page.active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:30px;
+    }
+
+    .search-box{
+      width:360px;
+      background:#0d1830;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .search-box input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:none;
+      color:white;
+    }
+
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .profile img{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .section-card{
+      background:linear-gradient(145deg,#111d37,#0d1730);
+      border:1px solid var(--border);
+      border-radius:26px;
+      padding:26px;
+      margin-bottom:25px;
+    }
+
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .section-title h4{
+      margin:0;
+      font-weight:700;
+    }
+
+    .btn-modern{
+      border:none;
+      padding:14px 22px;
+      border-radius:14px;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .btn-primary-modern{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+    }
+
+    .btn-primary-modern:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 30px rgba(108,99,255,.35);
+    }
+
+    .stat-card{
+      background:linear-gradient(145deg,#172544,#0f1a31);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:24px;
+      position:relative;
+      overflow:hidden;
+      height:100%;
+      transition:.3s;
+    }
+
+    .stat-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .stat-card h2{
+      font-size:34px;
+      font-weight:800;
+      margin:16px 0 8px;
+    }
+
+    .stat-card p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    .icon-box{
+      width:60px;
+      height:60px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+    }
+
+    .bg-primary-soft{
+      background:rgba(108,99,255,.12);
+      color:#8f88ff;
+    }
+
+    .bg-success-soft{
+      background:rgba(0,208,132,.12);
+      color:#00d084;
+    }
+
+    .bg-warning-soft{
+      background:rgba(255,183,3,.12);
+      color:#ffb703;
+    }
+
+    .bg-danger-soft{
+      background:rgba(255,77,109,.12);
+      color:#ff4d6d;
+    }
+
+    .number-card,
+    .inbox-card,
+    .wallet-card,
+    .settings-card{
+      background:#0d1830;
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:24px;
+      margin-bottom:20px;
+      transition:.3s;
+    }
+
+    .number-card:hover,
+    .inbox-card:hover,
+    .wallet-card:hover,
+    .settings-card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(108,99,255,.4);
+    }
+
+    .badge-live{
+      padding:8px 14px;
+      border-radius:50px;
+      background:rgba(0,208,132,.12);
+      color:#00d084;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .phone-number{
+      font-size:28px;
+      font-weight:800;
+      margin:18px 0;
+    }
+
+    .otp-box{
+      margin-top:20px;
+      background:#081120;
+      border:1px dashed rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .otp-code{
+      font-size:34px;
+      font-weight:800;
+      letter-spacing:6px;
+      color:#00d084;
+      margin:10px 0;
+    }
+
+    .table-dark-custom{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    .table-dark-custom th,
+    .table-dark-custom td{
+      padding:16px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .table-dark-custom th{
+      color:#9eb0df;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    .table-dark-custom td{
+      color:white;
+    }
+
+    .wallet-balance{
+      font-size:50px;
+      font-weight:800;
+      margin-top:15px;
+    }
+
+    .transaction-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .transaction-item:last-child{
+      border-bottom:none;
+    }
+
+    .setting-group{
+      margin-bottom:24px;
+    }
+
+    .setting-group label{
+      display:block;
+      margin-bottom:10px;
+      font-weight:600;
+      color:#c5d3f5;
+    }
+
+    .form-control,
+    .form-select{
+      background:#081120;
+      border:1px solid rgba(255,255,255,.08);
+      color:white;
+      padding:14px;
+      border-radius:14px;
+    }
+
+    .form-control:focus,
+    .form-select:focus{
+      background:#081120;
+      color:white;
+      box-shadow:none;
+      border-color:var(--primary);
+    }
+
+    .toggle-switch{
+      width:55px;
+      height:30px;
+      background:#2b3552;
+      border-radius:50px;
+      position:relative;
+      cursor:pointer;
+    }
+
+    .toggle-switch::before{
+      content:'';
+      width:22px;
+      height:22px;
+      background:white;
+      border-radius:50%;
+      position:absolute;
+      top:4px;
+      left:4px;
+      transition:.3s;
+    }
+
+    .toggle-switch.active{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+    }
+
+    .toggle-switch.active::before{
+      transform:translateX(25px);
+    }
+
+    @media(max-width:991px){
+
+      .sidebar{
+        left:-100%;
+      }
+
+      .main{
+        margin-left:0;
+        padding:20px;
+      }
+
+      .search-box{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <div class="logo">
+      <div class="logo-box">
+        <i class="fa-solid fa-shield"></i>
+      </div>
+      <div>
+        <h4>OTP HUB</h4>
+        <small>SMS Verification Panel</small>
+      </div>
+    </div>
+
+    <nav class="nav flex-column">
+
+      <a href="#" class="nav-link active" data-page="dashboard-page">
+        <i class="fa-solid fa-chart-line"></i>
+        Dashboard
+      </a>
+
+      <a href="#" class="nav-link" data-page="numbers-page">
+        <i class="fa-solid fa-phone"></i>
+        Numbers
+      </a>
+
+      <a href="#" class="nav-link" data-page="sms-page">
+        <i class="fa-solid fa-message"></i>
+        SMS Inbox
+      </a>
+
+      <a href="#" class="nav-link" data-page="wallet-page">
+        <i class="fa-solid fa-wallet"></i>
+        Wallet
+      </a>
+
+      <a href="#" class="nav-link" data-page="settings-page">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+      </a>
+
+    </nav>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+      <div>
+        <h2 class="fw-bold">OTP HUB Dashboard</h2>
+        <p class="text-secondary mb-0">
+          Manage OTP numbers and verification services professionally.
+        </p>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass text-secondary"></i>
+          <input type="text" placeholder="Search anything...">
+        </div>
+
+        <div class="profile">
+          <img src="https://i.pravatar.cc/150?img=12">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+
+    <div class="page active" id="dashboard-page">
+
+      <div class="row g-4 mb-4">
+
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="icon-box bg-primary-soft">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <h2>142</h2>
+            <p>Active Numbers</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="icon-box bg-success-soft">
+              <i class="fa-solid fa-message"></i>
+            </div>
+            <h2>3,492</h2>
+            <p>SMS Received</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="icon-box bg-warning-soft">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h2>18</h2>
+            <p>Pending OTP</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="stat-card">
+            <div class="icon-box bg-danger-soft">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <h2>$84.20</h2>
+            <p>Wallet Balance</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-card">
+
+        <div class="section-title">
+          <h4>Latest Verification</h4>
+          <button class="btn btn-modern btn-primary-modern">
+            Buy Number
+          </button>
+        </div>
+
+        <div class="number-card">
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+              <h5>United States Number</h5>
+              <small class="text-secondary">Twilio API Connected</small>
+            </div>
+            <span class="badge-live">ACTIVE</span>
+          </div>
+
+          <div class="phone-number">
+            +1 (202) 555-0182
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-modern btn-primary-modern">Copy Number</button>
+            <button class="btn btn-outline-light btn-modern">Refresh OTP</button>
+          </div>
+
+          <div class="otp-box">
+            <small class="text-secondary">Latest Verification Code</small>
+            <div class="otp-code">482193</div>
+            <small class="text-secondary">Received 14 seconds ago</small>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- NUMBERS PAGE -->
+
+    <div class="page" id="numbers-page">
+
+      <div class="section-card">
+
+        <div class="section-title">
+          <h4>Purchased Numbers</h4>
+
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-modern btn-primary-modern">
+              <i class="fa-solid fa-plus"></i>
+              Buy New Number
+            </button>
+
+            <button class="btn btn-outline-light btn-modern">
+              Export List
+            </button>
+          </div>
+
+        </div>
+
+        <table class="table-dark-custom">
+
+          <thead>
+            <tr>
+              <th>Phone Number</th>
+              <th>Country</th>
+              <th>Status</th>
+              <th>Provider</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>+1 (202) 555-0182</td>
+              <td>United States</td>
+              <td><span class="badge-live">ACTIVE</span></td>
+              <td>Twilio</td>
+              <td>
+                <button class="btn btn-sm btn-primary">View</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>+1 (917) 555-2281</td>
+              <td>United States</td>
+              <td><span class="badge-live">ACTIVE</span></td>
+              <td>5SIM</td>
+              <td>
+                <button class="btn btn-sm btn-primary">View</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>+1 (315) 555-7741</td>
+              <td>United States</td>
+              <td><span class="badge-live">ACTIVE</span></td>
+              <td>SMS Activate</td>
+              <td>
+                <button class="btn btn-sm btn-primary">View</button>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <!-- SMS INBOX PAGE -->
+
+    <div class="page" id="sms-page">
+
+      <div class="section-card">
+
+        <div class="section-title">
+          <h4>Incoming SMS Messages</h4>
+
+          <button class="btn btn-modern btn-primary-modern">
+            Refresh Inbox
+          </button>
+        </div>
+
+        <div class="inbox-card">
+
+          <div class="d-flex justify-content-between flex-wrap gap-3">
+            <div>
+              <h5>Google Verification</h5>
+              <small class="text-secondary">
+                +1 (202) 555-0182
+              </small>
+            </div>
+
+            <small class="text-secondary">
+              2 mins ago
+            </small>
+          </div>
+
+          <div class="otp-box mt-4">
+            <small class="text-secondary">Verification Code</small>
+            <div class="otp-code">928114</div>
+          </div>
+
+        </div>
+
+        <div class="inbox-card">
+
+          <div class="d-flex justify-content-between flex-wrap gap-3">
+            <div>
+              <h5>Telegram Login</h5>
+              <small class="text-secondary">
+                +1 (917) 555-2281
+              </small>
+            </div>
+
+            <small class="text-secondary">
+              6 mins ago
+            </small>
+          </div>
+
+          <div class="otp-box mt-4">
+            <small class="text-secondary">Verification Code</small>
+            <div class="otp-code">440812</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- WALLET PAGE -->
+
+    <div class="page" id="wallet-page">
+
+      <div class="section-card">
+
+        <div class="section-title">
+          <h4>Wallet & Transactions</h4>
+
+          <button class="btn btn-modern btn-primary-modern">
+            Add Funds
+          </button>
+        </div>
+
+        <div class="wallet-card mb-4">
+
+          <small class="text-secondary">Current Wallet Balance</small>
+
+          <div class="wallet-balance">
+            $84.20
+          </div>
+
+          <div class="mt-4 d-flex gap-3 flex-wrap">
+            <button class="btn btn-modern btn-primary-modern">
+              Deposit
+            </button>
+
+            <button class="btn btn-outline-light btn-modern">
+              Withdraw
+            </button>
+          </div>
+
+        </div>
+
+        <div class="wallet-card">
+
+          <h5 class="mb-4">Recent Transactions</h5>
+
+          <div class="transaction-item">
+            <div>
+              <h6 class="mb-1">Wallet Deposit</h6>
+              <small class="text-secondary">Paystack Payment</small>
+            </div>
+            <strong class="text-success">+$50.00</strong>
+          </div>
+
+          <div class="transaction-item">
+            <div>
+              <h6 class="mb-1">Number Purchase</h6>
+              <small class="text-secondary">Twilio API</small>
+            </div>
+            <strong class="text-danger">-$4.50</strong>
+          </div>
+
+          <div class="transaction-item">
+            <div>
+              <h6 class="mb-1">OTP Verification Usage</h6>
+              <small class="text-secondary">Google Verification</small>
+            </div>
+            <strong class="text-danger">-$1.20</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SETTINGS PAGE -->
+
+    <div class="page" id="settings-page">
+
+      <div class="section-card">
+
+        <div class="section-title">
+          <h4>Account Settings</h4>
+
+          <button class="btn btn-modern btn-primary-modern">
+            Save Changes
+          </button>
+        </div>
+
+        <div class="settings-card">
+
+          <div class="setting-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" value="John Doe">
+          </div>
+
+          <div class="setting-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" value="johndoe@example.com">
+          </div>
+
+          <div class="setting-group">
+            <label>Default API Provider</label>
+            <select class="form-select">
+              <option>Twilio</option>
+              <option>5SIM</option>
+              <option>SMS Activate</option>
+            </select>
+          </div>
+
+          <div class="setting-group d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+              <h6 class="mb-1">Enable Notifications</h6>
+              <small class="text-secondary">
+                Receive alerts for new OTP messages.
+              </small>
+            </div>
+
+            <div class="toggle-switch active"></div>
+          </div>
+
+          <div class="setting-group d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+              <h6 class="mb-1">Dark Mode</h6>
+              <small class="text-secondary">
+                Professional dark dashboard interface.
+              </small>
+            </div>
+
+            <div class="toggle-switch active"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const links = document.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page');
+
+    links.forEach(link => {
+
+      link.addEventListener('click', function(e){
+
+        e.preventDefault();
+
+        links.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+
+        const target = this.getAttribute('data-page');
+
+        pages.forEach(page => {
+          page.classList.remove('active');
+        });
+
+        document.getElementById(target).classList.add('active');
+
+      });
+
+    });
+
+    const toggles = document.querySelectorAll('.toggle-switch');
+
+    toggles.forEach(toggle => {
+      toggle.addEventListener('click', function(){
+        this.classList.toggle('active');
+      });
+    });
+
+  </script>
+
+</body>
+</html>
